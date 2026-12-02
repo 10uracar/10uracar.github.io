@@ -23,9 +23,9 @@ const savedTheme = localStorage.getItem("theme");
 
 if (savedTheme === "light") {
     body.classList.add("light-mode");
-    themeToggle.textContent = "☀";
+    themeToggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
 } else {
-    themeToggle.textContent = "☾";
+    themeToggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.4 8.4 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/><path d="M16.5 3.5v3M15 5h3"/></svg>';
 }
 
 themeToggle.addEventListener("click", () => {
@@ -34,7 +34,7 @@ themeToggle.addEventListener("click", () => {
 
     const isLightMode = body.classList.contains("light-mode");
 
-    themeToggle.textContent = isLightMode ? "☀" : "☾";
+    themeToggle.innerHTML = isLightMode ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.4 8.4 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/><path d="M16.5 3.5v3M15 5h3"/></svg>';
     localStorage.setItem("theme", isLightMode ? "light" : "dark");
 
 });
@@ -110,11 +110,11 @@ function resizeSnowCanvas() {
     snowCanvas.style.height = `${snowHeight}px`;
     snowContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-    const particleCount = snowWidth <= 600 ? 12 : 24;
+    const particleCount = snowWidth <= 600 ? 28 : 56;
     snowflakes = Array.from({ length: particleCount }, () => ({
         x: Math.random() * snowWidth,
         y: Math.random() * snowHeight,
-        radius: 0.8 + Math.random() * 1.5,
+        radius: 2.1 + Math.random() * 1.7,
         speed: 10 + Math.random() * 14,
         drift: -4 + Math.random() * 8,
         phase: Math.random() * Math.PI * 2
@@ -145,10 +145,26 @@ function drawSnow(time) {
         if (flake.x < -4) flake.x = snowWidth + 4;
         if (flake.x > snowWidth + 4) flake.x = -4;
 
-        snowContext.beginPath();
-        snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-        snowContext.fillStyle = `rgba(226, 246, 255, ${0.25 + flake.radius * 0.09})`;
-        snowContext.fill();
+        snowContext.save();
+        snowContext.translate(flake.x, flake.y);
+        snowContext.rotate(time / 4500 + flake.phase);
+        snowContext.strokeStyle = `rgba(226, 246, 255, ${0.34 + flake.radius * 0.08})`;
+        snowContext.lineWidth = Math.max(0.8, flake.radius * 0.42);
+        snowContext.lineCap = "round";
+        for (let arm = 0; arm < 6; arm += 1) {
+            snowContext.save();
+            snowContext.rotate(arm * Math.PI / 3);
+            snowContext.beginPath();
+            snowContext.moveTo(0, -flake.radius * 1.7);
+            snowContext.lineTo(0, flake.radius * 1.7);
+            snowContext.moveTo(0, -flake.radius * 0.85);
+            snowContext.lineTo(-flake.radius * 0.42, -flake.radius * 1.25);
+            snowContext.moveTo(0, -flake.radius * 0.85);
+            snowContext.lineTo(flake.radius * 0.42, -flake.radius * 1.25);
+            snowContext.stroke();
+            snowContext.restore();
+        }
+        snowContext.restore();
     });
 
     snowFrame = window.requestAnimationFrame(drawSnow);
