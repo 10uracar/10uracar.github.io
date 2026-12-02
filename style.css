@@ -1483,28 +1483,34 @@ body.light-mode .project-card { background:linear-gradient(145deg,rgba(255,255,2
 
 /* ---------- Frosted content panels ---------- */
 :root {
-    --content-panel-surface: rgba(18, 19, 25, 0.90);
-    --content-panel-highlight: rgba(255, 255, 255, 0.055);
+    --content-panel-surface: rgba(18, 19, 25, 0.84);
+    --content-panel-highlight: rgba(255, 255, 255, 0.045);
 }
 
 body.light-mode {
-    --content-panel-surface: rgba(255, 255, 255, 0.91);
-    --content-panel-highlight: rgba(255, 255, 255, 0.50);
+    --content-panel-surface: rgba(255, 255, 255, 0.88);
+    --content-panel-highlight: rgba(255, 255, 255, 0.38);
 }
 
 body.color-winter:not(.light-mode) {
-    --content-panel-surface: rgba(8, 29, 40, 0.88);
-    --content-panel-highlight: rgba(197, 244, 255, 0.10);
+    --content-panel-surface: rgba(8, 29, 40, 0.82);
+    --content-panel-highlight: rgba(197, 244, 255, 0.07);
 }
 
 body.color-winter.light-mode {
-    --content-panel-surface: rgba(239, 250, 255, 0.92);
-    --content-panel-highlight: rgba(255, 255, 255, 0.54);
+    --content-panel-surface: rgba(239, 250, 255, 0.88);
+    --content-panel-highlight: rgba(255, 255, 255, 0.42);
 }
 
 .project-card,
 .about-card,
-.contact-card {
+.contact-card,
+.socials a,
+.socials a:hover,
+.research-link,
+.research-link:hover,
+.contact-link,
+.contact-link:hover {
     background:
         linear-gradient(145deg, var(--content-panel-highlight), transparent 70%),
         var(--content-panel-surface);
@@ -1514,25 +1520,31 @@ body.color-winter.light-mode {
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     :root {
-        --content-panel-surface: rgba(18, 19, 25, 0.68);
+        --content-panel-surface: rgba(18, 19, 25, 0.42);
     }
 
     body.light-mode {
-        --content-panel-surface: rgba(255, 255, 255, 0.76);
+        --content-panel-surface: rgba(255, 255, 255, 0.64);
     }
 
     body.color-winter:not(.light-mode) {
-        --content-panel-surface: rgba(8, 29, 40, 0.68);
+        --content-panel-surface: rgba(8, 29, 40, 0.44);
     }
 
     body.color-winter.light-mode {
-        --content-panel-surface: rgba(239, 250, 255, 0.78);
+        --content-panel-surface: rgba(239, 250, 255, 0.66);
     }
 
     .project-card,
     .about-card,
-    .contact-card {
-        backdrop-filter: blur(14px) saturate(130%);
-        -webkit-backdrop-filter: blur(14px) saturate(130%);
+    .contact-card,
+    .socials a,
+    .socials a:hover,
+    .research-link,
+    .research-link:hover,
+    .contact-link,
+    .contact-link:hover {
+        backdrop-filter: blur(12px) saturate(135%);
+        -webkit-backdrop-filter: blur(12px) saturate(135%);
     }
 }
