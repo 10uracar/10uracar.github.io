@@ -1,7 +1,36 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="İktisat Ortağım — iktisadı birlikte keşfettiğimiz proje."><title>İktisat Ortağım | Onur Acar</title><link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="stylesheet" href="../style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="İktisat Ortağım — iktisadı birlikte keşfettiğimiz proje.">
+    <title>İktisat Ortağım | Onur Acar</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="stylesheet" href="../style.css">
 </head>
-<body><div class="utility-buttons" aria-label="Görünüm ayarları"><button id="theme-toggle" type="button" aria-label="Temayı değiştir"></button></div><main class="container project-page"><section class="about-card"><div class="section-heading"><h1>İktisat Ortağım</h1></div><p>İktisat Ortağım, iktisat ve ekonomi konularını birlikte keşfetmek için hazırladığım bir proje. Bu alanı yakında içerikler, kaynaklar ve proje detaylarıyla genişleteceğim.</p><a class="project-home" href="/">← Onur Acar ana sayfasına dön</a></section></main><script src="../script.js"></script></body>
+<body>
+    <div class="utility-buttons" aria-label="Görünüm ayarları">
+        <button id="theme-toggle" type="button" aria-label="Temayı değiştir"></button>
+    </div>
+    <main class="container project-page">
+        <section class="about-card">
+            <div class="section-heading"><h1>İktisat Ortağım</h1></div>
+            <p>İktisat Ortağım, iktisat ve ekonomi konularını birlikte keşfetmek için hazırladığım bir proje. Bu alanı yakında içerikler, kaynaklar ve proje detaylarıyla genişleteceğim.</p>
+            <a class="project-home" href="/">← Onur Acar ana sayfasına dön</a>
+        </section>
+    </main>
+    <script>
+        const button = document.getElementById("theme-toggle");
+        const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.4 8.4 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/><path d="M16.5 3.5v3M15 5h3"/></svg>';
+        const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
+        function syncThemeIcon() { button.innerHTML = document.body.classList.contains("light-mode") ? sun : moon; }
+        if (localStorage.getItem("theme") === "light") document.body.classList.add("light-mode");
+        syncThemeIcon();
+        button.addEventListener("click", () => {
+            document.body.classList.toggle("light-mode");
+            localStorage.setItem("theme", document.body.classList.contains("light-mode") ? "light" : "dark");
+            syncThemeIcon();
+        });
+    </script>
+</body>
 </html>
