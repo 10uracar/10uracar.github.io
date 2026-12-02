@@ -3,30 +3,509 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="İktisat Ortağım — iktisadı birlikte keşfettiğimiz proje.">
+    <meta name="description" content="İktisat Ortağım: klasik ve zamana karşı modlarda iktisat sorularını çöz, doğru serinle jokerleri aç.">
     <title>İktisat Ortağım | Onur Acar</title>
     <link rel="icon" type="image/png" href="/assets/favicon.png">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css?v=frosted-glass-themefix-79d8f14">
+    <style>
+        body.ik-page {
+            --ik-amber: #f3b562;
+            --ik-aqua: #79dfd6;
+            --ik-card: rgba(18, 25, 33, 0.74);
+            --ik-card-border: rgba(175, 206, 218, 0.13);
+            min-height: 100vh;
+            color: #f4f6f8;
+            background:
+                radial-gradient(ellipse at 17% 4%, rgba(87, 182, 194, 0.13), transparent 31rem),
+                radial-gradient(ellipse at 88% 8%, rgba(239, 164, 83, 0.10), transparent 28rem),
+                #080c11;
+        }
+
+        body.ik-page.light-mode {
+            --ik-card: rgba(255, 255, 255, 0.76);
+            --ik-card-border: rgba(31, 67, 81, 0.13);
+            color: #1a252d;
+            background:
+                radial-gradient(ellipse at 17% 4%, rgba(87, 182, 194, 0.13), transparent 31rem),
+                radial-gradient(ellipse at 88% 8%, rgba(239, 164, 83, 0.12), transparent 28rem),
+                #f3f6f8;
+        }
+
+        .ik-page-main {
+            width: min(100% - 48px, 960px);
+            max-width: 960px;
+            padding: 34px 0 72px;
+        }
+
+        .ik-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(226, 235, 239, 0.72);
+            font-size: 13px;
+            text-decoration: none;
+            transition: color 160ms ease, transform 160ms ease;
+        }
+
+        .ik-page.light-mode .ik-back {
+            color: rgba(31, 51, 60, 0.68);
+        }
+
+        .ik-back:hover {
+            color: var(--ik-aqua);
+            transform: translateX(-2px);
+        }
+
+        .ik-hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 260px;
+            align-items: center;
+            gap: clamp(36px, 8vw, 96px);
+            margin: 42px 0 76px;
+            padding: clamp(30px, 6vw, 64px);
+            border: 1px solid var(--ik-card-border);
+            border-radius: 30px;
+            background:
+                linear-gradient(140deg, rgba(255, 255, 255, 0.055), transparent 58%),
+                var(--ik-card);
+            box-shadow: 0 28px 90px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(18px) saturate(125%);
+            -webkit-backdrop-filter: blur(18px) saturate(125%);
+        }
+
+        .ik-page.light-mode .ik-hero {
+            box-shadow: 0 24px 70px rgba(25, 53, 65, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+        }
+
+        .ik-kicker,
+        .ik-section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--ik-aqua);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .ik-kicker::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--ik-amber);
+            box-shadow: 0 0 16px rgba(243, 181, 98, 0.7);
+            content: "";
+        }
+
+        .ik-hero h1 {
+            margin-top: 18px;
+            color: inherit;
+            font-size: clamp(38px, 6vw, 68px);
+            line-height: 0.98;
+            letter-spacing: -0.065em;
+        }
+
+        .ik-hero h1 span {
+            display: block;
+            margin-top: 8px;
+            color: var(--ik-amber);
+        }
+
+        .ik-lead {
+            max-width: 520px;
+            margin-top: 22px;
+            color: rgba(226, 235, 239, 0.76);
+            font-size: clamp(15px, 1.8vw, 18px);
+            line-height: 1.75;
+        }
+
+        .ik-page.light-mode .ik-lead {
+            color: rgba(31, 51, 60, 0.76);
+        }
+
+        .ik-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .ik-store-status,
+        .ik-more-link {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 0 16px;
+            border: 1px solid var(--ik-card-border);
+            border-radius: 14px;
+            color: inherit;
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .ik-store-status {
+            background: rgba(243, 181, 98, 0.09);
+            border-color: rgba(243, 181, 98, 0.23);
+        }
+
+        .ik-store-status span {
+            color: var(--ik-amber);
+        }
+
+        .ik-more-link {
+            background: rgba(255, 255, 255, 0.035);
+            transition: background 160ms ease, border-color 160ms ease;
+        }
+
+        .ik-more-link:hover {
+            border-color: rgba(121, 223, 214, 0.38);
+            background: rgba(121, 223, 214, 0.09);
+        }
+
+        .ik-release-note {
+            margin-top: 13px;
+            color: rgba(226, 235, 239, 0.48);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .ik-page.light-mode .ik-release-note {
+            color: rgba(31, 51, 60, 0.58);
+        }
+
+        .ik-logo-frame {
+            position: relative;
+            padding: 9px;
+            border: 1px solid rgba(121, 223, 214, 0.25);
+            border-radius: 31px;
+            background: linear-gradient(145deg, rgba(121, 223, 214, 0.14), rgba(243, 181, 98, 0.08));
+            box-shadow: 0 0 70px rgba(121, 223, 214, 0.13);
+            transform: rotate(2deg);
+        }
+
+        .ik-logo-frame::after {
+            position: absolute;
+            inset: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 23px;
+            content: "";
+            pointer-events: none;
+        }
+
+        .ik-logo-frame img {
+            width: 100%;
+            display: block;
+            border-radius: 23px;
+        }
+
+        .ik-section {
+            margin-top: 70px;
+        }
+
+        .ik-section-heading {
+            max-width: 650px;
+            margin-bottom: 24px;
+        }
+
+        .ik-section-heading h2,
+        .ik-joker-copy h2 {
+            margin-top: 12px;
+            color: inherit;
+            font-size: clamp(25px, 4vw, 36px);
+            line-height: 1.12;
+            letter-spacing: -0.045em;
+        }
+
+        .ik-section-heading p:not(.ik-section-kicker),
+        .ik-joker-copy p:not(.ik-section-kicker) {
+            margin-top: 10px;
+            color: rgba(226, 235, 239, 0.65);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .ik-page.light-mode .ik-section-heading p:not(.ik-section-kicker),
+        .ik-page.light-mode .ik-joker-copy p:not(.ik-section-kicker) {
+            color: rgba(31, 51, 60, 0.7);
+        }
+
+        .ik-mode-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .ik-mode-card {
+            min-height: 190px;
+            padding: 24px;
+            border: 1px solid var(--ik-card-border);
+            border-radius: 22px;
+            background:
+                linear-gradient(145deg, rgba(255, 255, 255, 0.045), transparent 58%),
+                var(--ik-card);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .ik-mode-number {
+            color: var(--ik-amber);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+        }
+
+        .ik-mode-card h3 {
+            margin-top: 20px;
+            color: inherit;
+            font-size: 21px;
+            letter-spacing: -0.03em;
+        }
+
+        .ik-mode-card p {
+            max-width: 370px;
+            margin-top: 8px;
+            color: rgba(226, 235, 239, 0.68);
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .ik-page.light-mode .ik-mode-card p {
+            color: rgba(31, 51, 60, 0.7);
+        }
+
+        .ik-joker-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 0.85fr) minmax(300px, 1fr);
+            gap: 30px;
+            align-items: center;
+            margin-top: 16px;
+            padding: clamp(24px, 4vw, 38px);
+            border: 1px solid var(--ik-card-border);
+            border-radius: 24px;
+            background:
+                linear-gradient(135deg, rgba(121, 223, 214, 0.08), transparent 54%),
+                var(--ik-card);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .ik-joker-list {
+            display: grid;
+            gap: 9px;
+            list-style: none;
+        }
+
+        .ik-joker-list li {
+            display: grid;
+            grid-template-columns: minmax(92px, 1fr) auto;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 15px;
+            border: 1px solid var(--ik-card-border);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .ik-joker-name {
+            color: inherit;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .ik-joker-threshold {
+            color: var(--ik-aqua);
+            font-size: 11px;
+            text-align: right;
+        }
+
+        .ik-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 34px;
+            padding-top: 22px;
+            border-top: 1px solid var(--ik-card-border);
+            color: rgba(226, 235, 239, 0.48);
+            font-size: 11px;
+        }
+
+        .ik-page.light-mode .ik-footer {
+            color: rgba(31, 51, 60, 0.55);
+        }
+
+        @media (max-width: 700px) {
+            .ik-page-main {
+                width: min(100% - 32px, 520px);
+                padding-top: 25px;
+            }
+
+            .ik-hero {
+                grid-template-columns: 1fr;
+                gap: 26px;
+                margin: 28px 0 56px;
+                padding: 24px;
+                border-radius: 24px;
+            }
+
+            .ik-logo-frame {
+                width: min(190px, 54vw);
+                margin: 0 auto;
+                order: -1;
+                border-radius: 25px;
+            }
+
+            .ik-logo-frame img,
+            .ik-logo-frame::after {
+                border-radius: 18px;
+            }
+
+            .ik-hero h1 {
+                font-size: clamp(38px, 11vw, 54px);
+            }
+
+            .ik-lead {
+                margin-top: 16px;
+                font-size: 15px;
+            }
+
+            .ik-actions {
+                gap: 9px;
+            }
+
+            .ik-section {
+                margin-top: 54px;
+            }
+
+            .ik-mode-grid,
+            .ik-joker-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .ik-mode-card {
+                min-height: 0;
+                padding: 21px;
+            }
+
+            .ik-mode-card h3 {
+                margin-top: 13px;
+            }
+
+            .ik-joker-panel {
+                gap: 22px;
+            }
+
+            .ik-footer {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .ik-joker-list li {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .ik-joker-threshold {
+                text-align: left;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ik-back,
+            .ik-more-link {
+                transition: none;
+            }
+        }
+    </style>
 </head>
-<body>
+<body class="ik-page">
     <div class="utility-buttons" aria-label="Görünüm ayarları">
         <button id="theme-toggle" type="button" aria-label="Temayı değiştir"></button>
     </div>
-    <main class="container project-page">
-        <section class="about-card">
-            <div class="section-heading"><h1>İktisat Ortağım</h1></div>
-            <p>İktisat Ortağım, iktisat ve ekonomi konularını birlikte keşfetmek için hazırladığım bir proje. Bu alanı yakında içerikler, kaynaklar ve proje detaylarıyla genişleteceğim.</p>
-            <a class="project-home" href="/">← Onur Acar ana sayfasına dön</a>
+
+    <main class="container project-page ik-page-main">
+        <a class="ik-back" href="/">← Ana sayfaya dön</a>
+
+        <section class="ik-hero" aria-labelledby="ik-title">
+            <div class="ik-hero-copy">
+                <p class="ik-kicker">Mobil iktisat oyunu</p>
+                <h1 id="ik-title">İktisat <span>Ortağım</span></h1>
+                <p class="ik-lead">İktisat sorularını çöz, doğru serini büyüt ve oyun ilerledikçe jokerlerini aç.</p>
+                <div class="ik-actions">
+                    <div class="ik-store-status" aria-label="Google Play'de yakında">
+                        <span aria-hidden="true">●</span>
+                        Google Play’de yakında
+                    </div>
+                    <a class="ik-more-link" href="#oyun-modlari">Oyunu tanı <span aria-hidden="true">↓</span></a>
+                </div>
+                <p class="ik-release-note">Play Store bağlantısı oyun yayımlandığında burada olacak.</p>
+            </div>
+
+            <div class="ik-logo-frame">
+                <img src="../assets/iktisat-ortagim.png" alt="İktisat Ortağım uygulama simgesi">
+            </div>
         </section>
+
+        <section class="ik-section" id="oyun-modlari" aria-labelledby="ik-modes-title">
+            <div class="ik-section-heading">
+                <p class="ik-section-kicker">Nasıl oynanır</p>
+                <h2 id="ik-modes-title">İktisadı kendi temponda keşfet.</h2>
+                <p>İki oyun modu, doğru cevap serileri ve açılabilir jokerler.</p>
+            </div>
+
+            <div class="ik-mode-grid">
+                <article class="ik-mode-card">
+                    <span class="ik-mode-number">MOD 01</span>
+                    <h3>Klasik</h3>
+                    <p>Soruları kendi hızında çöz; doğru cevap serinle ilerle.</p>
+                </article>
+                <article class="ik-mode-card">
+                    <span class="ik-mode-number">MOD 02</span>
+                    <h3>Zamana Karşı</h3>
+                    <p>Süre dolmadan yanıtla; joker eşiklerine daha kısa serilerle ulaş.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="ik-joker-panel" aria-labelledby="ik-joker-title">
+            <div class="ik-joker-copy">
+                <p class="ik-section-kicker">Seri sistemi</p>
+                <h2 id="ik-joker-title">Seri yakala, jokerleri aç.</h2>
+                <p>Doğru cevap sayın yükseldikçe üç joker serisi açılır. Modlara göre eşikler:</p>
+            </div>
+            <ul class="ik-joker-list">
+                <li><span class="ik-joker-name">Temkinli</span><span class="ik-joker-threshold">Klasik 5 · Zamana Karşı 3</span></li>
+                <li><span class="ik-joker-name">Zamansız</span><span class="ik-joker-threshold">Klasik 7 · Zamana Karşı 6</span></li>
+                <li><span class="ik-joker-name">Üşengeç</span><span class="ik-joker-threshold">Klasik 10 · Zamana Karşı 9</span></li>
+            </ul>
+        </section>
+
+        <footer class="ik-footer">
+            <span>İktisat Ortağım · Mobil oyun prototipi</span>
+            <a class="project-home" href="/">← Onur Acar</a>
+        </footer>
     </main>
+
     <script>
-        const button = document.getElementById("theme-toggle");
-        const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.4 8.4 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/><path d="M16.5 3.5v3M15 5h3"/></svg>';
-        const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
-        function syncThemeIcon() { button.innerHTML = document.body.classList.contains("light-mode") ? sun : moon; }
+        const themeButton = document.getElementById("theme-toggle");
+        const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.4 8.4 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/><path d="M16.5 3.5v3M15 5h3"/></svg>';
+        const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
         if (localStorage.getItem("theme") === "light") document.body.classList.add("light-mode");
+        const syncThemeIcon = () => {
+            const light = document.body.classList.contains("light-mode");
+            themeButton.innerHTML = light ? sunIcon : moonIcon;
+            themeButton.setAttribute("aria-label", light ? "Koyu temaya geç" : "Açık temaya geç");
+        };
         syncThemeIcon();
-        button.addEventListener("click", () => {
+        themeButton.addEventListener("click", () => {
             document.body.classList.toggle("light-mode");
             localStorage.setItem("theme", document.body.classList.contains("light-mode") ? "light" : "dark");
             syncThemeIcon();
