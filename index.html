@@ -62,7 +62,7 @@
             class="color-panel"
             aria-hidden="true"
         >
-            <p class="color-panel-title">Renk</p>
+            <p class="color-panel-title">Renkler</p>
 
             <button
                 class="color-option active"
@@ -107,6 +107,26 @@
                 <span class="color-swatch sky"></span>
                 <span>Sky</span>
             </button>
+
+            <button
+                class="color-option"
+                type="button"
+                data-color="winter"
+                aria-label="Winter teması"
+                aria-pressed="false"
+            >
+                <span class="color-swatch winter"></span>
+                <span>Winter</span>
+            </button>
+
+            <div class="effects-section">
+                <p class="color-panel-title effects-title">Efektler</p>
+                <label class="effect-toggle" for="snow-toggle">
+                    <span>Snow</span>
+                    <input id="snow-toggle" type="checkbox" role="switch" aria-label="Kar yağışını aç veya kapat">
+                    <span class="switch-track" aria-hidden="true"><span></span></span>
+                </label>
+            </div>
         </div>
 
     </div>
@@ -136,13 +156,7 @@
 
             <h1>Onur Acar</h1>
 
-            <p class="subtitle">
-                İktisat öğrencisi
-                <span>•</span>
-                Yazılım
-                <span>•</span>
-                Tasarım
-            </p>
+            <p class="subtitle">İktisat</p>
 
         </header>
 
@@ -300,52 +314,6 @@
         </nav>
 
 
-        <!-- ---------- Anketler ---------- -->
-
-        <section class="research-card">
-
-            <div class="research-copy">
-
-                <div class="section-heading">
-
-                    <span class="section-icon" aria-hidden="true">
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-                            <rect x="5" y="3" width="14" height="18" rx="2"></rect>
-                            <path d="M9 3.8h6"></path>
-                            <path d="M8.5 9h7"></path>
-                            <path d="M8.5 13h7"></path>
-                            <path d="M8.5 17h4.5"></path>
-                        </svg>
-                    </span>
-
-                    <h2>Anketler</h2>
-
-                </div>
-
-                <p>
-                    Yürüttüğüm öğrenci araştırmalarına ve yayımlanan toplu sonuçlara buradan ulaşabilirsin.
-                </p>
-
-            </div>
-
-            <a
-                class="research-link"
-                href="/anket/"
-                aria-label="Anketler sayfasını aç"
-            >
-                <span>Anket'e Git</span>
-            </a>
-
-        </section>
-
-
         <!-- ---------- Hakkımda ---------- -->
 
         <section class="about-card">
@@ -422,6 +390,8 @@
         >
     </div>
 
+    <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
 
     <script src="script.js"></script>
 
@@ -442,3 +412,4 @@ referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
 
 </body>
 </html>
+

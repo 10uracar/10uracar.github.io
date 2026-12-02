@@ -44,7 +44,7 @@ themeToggle.addEventListener("click", () => {
 // Renk Sistemi
 // -----------------------------------------
 
-const colorThemes = ["galaxy", "gold", "mint", "sky"];
+const colorThemes = ["galaxy", "gold", "mint", "sky", "winter"];
 const savedColor = localStorage.getItem("color");
 
 function applyColor(color) {
@@ -58,7 +58,8 @@ function applyColor(color) {
         "color-galaxy",
         "color-gold",
         "color-mint",
-        "color-sky"
+        "color-sky",
+        "color-winter"
     );
 
     body.classList.add(`color-${selectedColor}`);
@@ -81,6 +82,102 @@ function applyColor(color) {
 }
 
 applyColor(savedColor || "galaxy");
+
+
+// -----------------------------------------
+// Kar Efekti
+// -----------------------------------------
+
+const snowCanvas = document.getElementById("snow-canvas");
+const snowContext = snowCanvas.getContext("2d", { alpha: true });
+const snowToggle = document.getElementById("snow-toggle");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let snowEnabled = localStorage.getItem("snow") !== "false";
+let snowflakes = [];
+let snowFrame = null;
+let snowWidth = 0;
+let snowHeight = 0;
+let previousSnowTime = 0;
+
+function resizeSnowCanvas() {
+
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    snowWidth = window.innerWidth;
+    snowHeight = window.innerHeight;
+    snowCanvas.width = Math.round(snowWidth * pixelRatio);
+    snowCanvas.height = Math.round(snowHeight * pixelRatio);
+    snowCanvas.style.width = `${snowWidth}px`;
+    snowCanvas.style.height = `${snowHeight}px`;
+    snowContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    const particleCount = snowWidth <= 600 ? 12 : 24;
+    snowflakes = Array.from({ length: particleCount }, () => ({
+        x: Math.random() * snowWidth,
+        y: Math.random() * snowHeight,
+        radius: 0.8 + Math.random() * 1.5,
+        speed: 10 + Math.random() * 14,
+        drift: -4 + Math.random() * 8,
+        phase: Math.random() * Math.PI * 2
+    }));
+
+}
+
+function drawSnow(time) {
+
+    if (!snowEnabled || reducedMotion.matches) {
+        snowFrame = null;
+        snowContext.clearRect(0, 0, snowWidth, snowHeight);
+        return;
+    }
+
+    const delta = previousSnowTime ? Math.min((time - previousSnowTime) / 1000, 0.05) : 0;
+    previousSnowTime = time;
+    snowContext.clearRect(0, 0, snowWidth, snowHeight);
+
+    snowflakes.forEach(flake => {
+        flake.y += flake.speed * delta;
+        flake.x += (flake.drift + Math.sin(time / 1700 + flake.phase) * 3) * delta;
+
+        if (flake.y > snowHeight + 4) {
+            flake.y = -4;
+            flake.x = Math.random() * snowWidth;
+        }
+        if (flake.x < -4) flake.x = snowWidth + 4;
+        if (flake.x > snowWidth + 4) flake.x = -4;
+
+        snowContext.beginPath();
+        snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        snowContext.fillStyle = `rgba(226, 246, 255, ${0.25 + flake.radius * 0.09})`;
+        snowContext.fill();
+    });
+
+    snowFrame = window.requestAnimationFrame(drawSnow);
+
+}
+
+function setSnowEnabled(enabled) {
+
+    snowEnabled = enabled;
+    snowToggle.checked = enabled;
+    localStorage.setItem("snow", String(enabled));
+
+    if (!snowEnabled || reducedMotion.matches) {
+        if (snowFrame !== null) window.cancelAnimationFrame(snowFrame);
+        snowFrame = null;
+        previousSnowTime = 0;
+        snowContext.clearRect(0, 0, snowWidth, snowHeight);
+    } else if (snowFrame === null) {
+        previousSnowTime = 0;
+        snowFrame = window.requestAnimationFrame(drawSnow);
+    }
+
+}
+
+snowToggle.addEventListener("change", () => setSnowEnabled(snowToggle.checked));
+window.addEventListener("resize", resizeSnowCanvas, { passive: true });
+reducedMotion.addEventListener("change", () => setSnowEnabled(snowEnabled));
+resizeSnowCanvas();
+setSnowEnabled(snowEnabled);
 
 
 function setColorPanel(open) {
@@ -374,3 +471,4 @@ window.addEventListener("resize", () => {
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.documentElement.classList.add("reduce-motion");
 }
+

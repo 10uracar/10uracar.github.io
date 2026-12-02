@@ -94,6 +94,38 @@ body.color-sky {
     --selection: rgba(89, 185, 255, 0.30);
 }
 
+body.color-winter {
+    --accent-1: #8deaff;
+    --accent-2: #65bce8;
+    --glow-1: rgba(86, 208, 244, 0.14);
+    --glow-2: rgba(81, 164, 221, 0.055);
+    --profile-glow: rgba(106, 220, 255, 0.18);
+    --profile-glow-hover: rgba(106, 220, 255, 0.26);
+    --accent-soft: rgba(105, 213, 247, 0.11);
+    --selection: rgba(88, 193, 230, 0.34);
+}
+
+body.color-winter:not(.light-mode) {
+    --surface: rgba(126, 215, 246, 0.075);
+    --surface-hover: rgba(155, 231, 255, 0.13);
+    --border: rgba(166, 231, 255, 0.16);
+    --tag-background: rgba(133, 218, 250, 0.045);
+    --tag-border: rgba(166, 231, 255, 0.12);
+}
+
+body.color-winter.light-mode {
+    --background: #edf8fc;
+    --surface: rgba(255, 255, 255, 0.72);
+    --surface-hover: rgba(255, 255, 255, 0.94);
+    --border: rgba(68, 160, 195, 0.18);
+    --text: #18323e;
+    --text-secondary: #54717e;
+    --text-muted: #7895a1;
+    --tag-background: rgba(69, 160, 194, 0.055);
+    --tag-border: rgba(68, 160, 195, 0.13);
+    --shadow: rgba(43, 117, 147, 0.12);
+}
+
 
 /* ---------- Aydınlık Mod ---------- */
 
@@ -366,6 +398,95 @@ body {
 .color-swatch.sky {
     color: #4ea6f5;
     background: linear-gradient(135deg, #59b9ff, #3986ee);
+}
+
+.color-swatch.winter {
+    color: #70d8f3;
+    background: linear-gradient(135deg, #b6f4ff, #48a8d4);
+}
+
+.effects-section {
+    margin-top: 7px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.effects-title {
+    margin-bottom: 5px;
+}
+
+.effect-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 8px;
+    border-radius: 11px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.effect-toggle input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.switch-track {
+    width: 30px;
+    height: 18px;
+    padding: 2px;
+    border-radius: 999px;
+    background: rgba(128, 142, 151, 0.32);
+    transition: background 160ms ease;
+}
+
+.switch-track span {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 160ms ease;
+}
+
+.effect-toggle input:checked + .switch-track {
+    background: var(--accent-2);
+}
+
+.effect-toggle input:checked + .switch-track span {
+    transform: translateX(12px);
+}
+
+.effect-toggle input:focus-visible + .switch-track {
+    outline: 2px solid var(--accent-1);
+    outline-offset: 3px;
+}
+
+.color-winter .color-panel,
+.color-winter #theme-toggle,
+.color-winter #color-toggle,
+.color-winter .about-card,
+.color-winter .contact-card,
+.color-winter .social-button {
+    border-color: rgba(155, 226, 249, 0.2);
+    background-image: linear-gradient(145deg, rgba(205, 246, 255, 0.105), rgba(89, 184, 218, 0.025));
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    box-shadow: 0 12px 34px rgba(17, 92, 120, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.snow-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
 }
 
 
@@ -1082,6 +1203,12 @@ body.lightbox-open {
 
 @media (max-width: 600px) {
 
+    .color-panel {
+        width: 164px;
+        max-height: calc(100vh - 82px);
+        overflow-y: auto;
+    }
+
     .utility-buttons {
         top: 18px;
         right: 18px;
@@ -1311,6 +1438,10 @@ body.lightbox-open {
 
 @media (prefers-reduced-motion: reduce) {
 
+    .snow-canvas {
+        display: none;
+    }
+
     html {
         scroll-behavior: auto !important;
     }
@@ -1330,3 +1461,4 @@ body.lightbox-open {
 html.reduce-motion {
     scroll-behavior: auto;
 }
+
