@@ -1480,3 +1480,59 @@ body.light-mode .project-card { background:linear-gradient(145deg,rgba(255,255,2
 #theme-toggle svg { width:21px; height:21px; display:block; }
 @media (max-width:600px) { .project-card { margin-top:30px; padding:19px 20px; align-items:flex-start; gap:14px; border-radius:21px; } .project-card p { font-size:12.5px; } }
 @media (max-width:380px) { .project-card { padding:18px; flex-direction:column; align-items:stretch; } .project-card .research-link { width:100%; } }
+
+/* ---------- Frosted content panels ---------- */
+:root {
+    --content-panel-surface: rgba(18, 19, 25, 0.90);
+    --content-panel-highlight: rgba(255, 255, 255, 0.055);
+}
+
+body.light-mode {
+    --content-panel-surface: rgba(255, 255, 255, 0.91);
+    --content-panel-highlight: rgba(255, 255, 255, 0.50);
+}
+
+body.color-winter:not(.light-mode) {
+    --content-panel-surface: rgba(8, 29, 40, 0.88);
+    --content-panel-highlight: rgba(197, 244, 255, 0.10);
+}
+
+body.color-winter.light-mode {
+    --content-panel-surface: rgba(239, 250, 255, 0.92);
+    --content-panel-highlight: rgba(255, 255, 255, 0.54);
+}
+
+.project-card,
+.about-card,
+.contact-card {
+    background:
+        linear-gradient(145deg, var(--content-panel-highlight), transparent 70%),
+        var(--content-panel-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root {
+        --content-panel-surface: rgba(18, 19, 25, 0.68);
+    }
+
+    body.light-mode {
+        --content-panel-surface: rgba(255, 255, 255, 0.76);
+    }
+
+    body.color-winter:not(.light-mode) {
+        --content-panel-surface: rgba(8, 29, 40, 0.68);
+    }
+
+    body.color-winter.light-mode {
+        --content-panel-surface: rgba(239, 250, 255, 0.78);
+    }
+
+    .project-card,
+    .about-card,
+    .contact-card {
+        backdrop-filter: blur(14px) saturate(130%);
+        -webkit-backdrop-filter: blur(14px) saturate(130%);
+    }
+}
