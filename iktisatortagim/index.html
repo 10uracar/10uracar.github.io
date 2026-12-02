@@ -424,33 +424,61 @@
                 transition: none;
             }
         }
+    
+        .ik-topbar { position:fixed; z-index:50; top:22px; left:max(24px,calc((100vw - 1008px)/2)); right:max(24px,calc((100vw - 1008px)/2)); display:flex; align-items:center; justify-content:space-between; pointer-events:none; }
+        .ik-topbar .utility-buttons { position:static; pointer-events:auto; }
+        .ik-page-main { padding-top:112px; }
+        .ik-back { min-height:46px; display:inline-flex; align-items:center; gap:10px; padding:0 15px; border:1px solid var(--ik-card-border); border-radius:15px; color:rgba(226,235,239,.82); background:rgba(18,25,33,.68); box-shadow:0 12px 34px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.06); backdrop-filter:blur(18px) saturate(130%); -webkit-backdrop-filter:blur(18px) saturate(130%); font-size:13px; font-weight:550; text-decoration:none; transition:color 160ms ease,transform 160ms ease,border-color 160ms ease; pointer-events:auto; }
+        .ik-back svg { width:17px; height:17px; flex:0 0 auto; }
+        .ik-page.light-mode .ik-back { color:rgba(31,51,60,.82); background:rgba(255,255,255,.74); box-shadow:0 12px 34px rgba(25,53,65,.09),inset 0 1px 0 rgba(255,255,255,.72); }
+        .ik-back:hover { color:var(--ik-aqua); border-color:rgba(121,223,214,.32); transform:translateY(-2px); }
+        .ik-store-badge { min-height:58px; display:inline-flex; align-items:center; gap:12px; padding:8px 17px 8px 12px; border:1px solid rgba(180,202,211,.34); border-radius:16px; color:inherit; background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025)),var(--ik-card); box-shadow:0 10px 26px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.08); backdrop-filter:blur(14px) saturate(130%); -webkit-backdrop-filter:blur(14px) saturate(130%); }
+        .ik-play-mark { width:34px; height:38px; display:block; flex:0 0 auto; }
+        .ik-store-lockup { display:grid; gap:1px; line-height:1; }
+        .ik-store-lockup small { font-size:9px; font-weight:700; letter-spacing:.12em; }
+        .ik-store-lockup strong { font-size:19px; font-weight:600; letter-spacing:-.045em; }
+        .ik-page.light-mode .ik-store-badge { border-color:rgba(31,67,81,.18); background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.52)),var(--ik-card); box-shadow:0 10px 26px rgba(25,53,65,.08),inset 0 1px 0 rgba(255,255,255,.82); }
+        .ik-more-link svg { width:16px; height:16px; display:block; }
+        @media(max-width:700px) { .ik-topbar { top:14px; left:16px; right:16px; } .ik-back { min-height:41px; gap:7px; padding:0 11px; font-size:12px; } .ik-topbar #theme-toggle { width:41px; height:41px; } .ik-page-main { padding-top:92px; } }
+
     </style>
 </head>
 <body class="ik-page">
-    <div class="utility-buttons" aria-label="Görünüm ayarları">
-        <button id="theme-toggle" type="button" aria-label="Temayı değiştir"></button>
-    </div>
+    <header class="ik-topbar">
+        <a class="ik-back" href="/" aria-label="Ana sayfaya dön">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/><path d="M8 12h12"/></svg>
+            <span>Ana sayfaya dön</span>
+        </a>
+        <div class="utility-buttons" aria-label="Görünüm ayarları">
+            <button id="theme-toggle" type="button" aria-label="Temayı değiştir"></button>
+        </div>
+    </header>
 
     <main class="container project-page ik-page-main">
-        <a class="ik-back" href="/">← Ana sayfaya dön</a>
 
         <section class="ik-hero" aria-labelledby="ik-title">
             <div class="ik-hero-copy">
-                <p class="ik-kicker">Mobil iktisat oyunu</p>
                 <h1 id="ik-title">İktisat <span>Ortağım</span></h1>
-                <p class="ik-lead">İktisat sorularını çöz, doğru serini büyüt ve oyun ilerledikçe jokerlerini aç.</p>
+                <p class="ik-lead">İktisadın en eğlenceli hali!</p>
                 <div class="ik-actions">
-                    <div class="ik-store-status" aria-label="Google Play'de yakında">
-                        <span aria-hidden="true">●</span>
-                        Google Play’de yakında
+                    <div class="ik-store-badge" aria-label="Google Play'de yakında">
+                        <svg class="ik-play-mark" viewBox="0 0 48 48" aria-hidden="true">
+                            <path fill="#4285F4" d="M7.3 3.8C6.4 4.4 6 5.4 6 6.8v34.4c0 1.4.4 2.4 1.3 3l19.3-20.2L7.3 3.8Z"/>
+                            <path fill="#34A853" d="m7.3 3.8 22.5 20.1 8.1-8.4L11.4 2.1C9.8 1.2 8.3 2.1 7.3 3.8Z"/>
+                            <path fill="#EA4335" d="M7.3 44.2c1 1.7 2.5 2.6 4.1 1.7l26.5-13.4-8.1-8.4L7.3 44.2Z"/>
+                            <path fill="#FBBC04" d="m29.8 23.9 8.1-8.4 6.2 5.2c1.7 1.4 1.7 4.9 0 6.3l-6.2 5.2-8.1-8.3Z"/>
+                        </svg>
+                        <span class="ik-store-lockup"><small>İNDİRİN</small><strong>Google Play</strong></span>
                     </div>
-                    <a class="ik-more-link" href="#oyun-modlari">Oyunu tanı <span aria-hidden="true">↓</span></a>
+                    <a class="ik-more-link" href="#oyun-modlari">Oyunu tanı
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="m6 13 6 6 6-6"/></svg>
+                    </a>
                 </div>
                 <p class="ik-release-note">Play Store bağlantısı oyun yayımlandığında burada olacak.</p>
             </div>
 
             <div class="ik-logo-frame">
-                <img src="../assets/iktisat-ortagim.png" alt="İktisat Ortağım uygulama simgesi">
+                <img src="../assets/iktisat-ortagim-menu.svg" alt="İktisat Ortağım menü simgesi">
             </div>
         </section>
 
@@ -487,11 +515,6 @@
                 <li><span class="ik-joker-name">Üşengeç</span><span class="ik-joker-threshold">Klasik 10 · Zamana Karşı 9</span></li>
             </ul>
         </section>
-
-        <footer class="ik-footer">
-            <span>İktisat Ortağım · Mobil oyun prototipi</span>
-            <a class="project-home" href="/">← Onur Acar</a>
-        </footer>
     </main>
 
     <script>
