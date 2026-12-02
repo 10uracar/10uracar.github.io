@@ -1503,6 +1503,13 @@ body.color-winter.light-mode {
 }
 
 .project-card,
+body.light-mode .project-card,
+body.light-mode .about-card,
+body.light-mode .contact-card,
+body.color-winter .project-card,
+body.color-winter .about-card,
+body.color-winter .contact-card,
+body.color-winter .social-button,
 .about-card,
 .contact-card,
 .socials a,
@@ -1535,15 +1542,22 @@ body.color-winter.light-mode {
         --content-panel-surface: rgba(239, 250, 255, 0.66);
     }
 
-    .project-card,
-    .about-card,
-    .contact-card,
-    .socials a,
-    .socials a:hover,
-    .research-link,
-    .research-link:hover,
-    .contact-link,
-    .contact-link:hover {
+.project-card,
+body.light-mode .project-card,
+body.light-mode .about-card,
+body.light-mode .contact-card,
+body.color-winter .project-card,
+body.color-winter .about-card,
+body.color-winter .contact-card,
+body.color-winter .social-button,
+.about-card,
+.contact-card,
+.socials a,
+.socials a:hover,
+.research-link,
+.research-link:hover,
+.contact-link,
+.contact-link:hover {
         backdrop-filter: blur(12px) saturate(135%);
         -webkit-backdrop-filter: blur(12px) saturate(135%);
     }
