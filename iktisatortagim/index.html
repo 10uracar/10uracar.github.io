@@ -481,7 +481,10 @@
             height: 36px;
             display: block;
             flex: 0 0 auto;
-            fill: var(--accent-1);
+            background-color: var(--accent-1);
+            -webkit-mask: url("../assets/apkpure-icon.webp") center / contain no-repeat;
+            mask: url("../assets/apkpure-icon.webp") center / contain no-repeat;
+            mask-mode: alpha;
             filter: drop-shadow(0 0 10px var(--accent-soft));
         }
 
@@ -589,9 +592,7 @@
                         <span class="ik-store-lockup"><small>İNDİRİN</small><strong>Google Play</strong></span>
                     </div>
                     <div class="ik-store-badge ik-apkpure-badge" aria-label="APKPure'de yakında">
-                        <svg class="ik-apkpure-mark" viewBox="0 0 48 48" aria-hidden="true">
-                            <path fill-rule="evenodd" d="M24 3 2.5 44h10L24 22l11.5 22h10L24 3Zm0 13.8L31.3 31h-14.6L24 16.8Z"/>
-                        </svg>
+                        <span class="ik-apkpure-mark" aria-hidden="true"></span>
                         <span class="ik-store-lockup"><small>DOWNLOAD ON THE</small><strong>APKPure</strong></span>
                     </div>
                 </div>
