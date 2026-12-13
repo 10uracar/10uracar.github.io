@@ -1468,6 +1468,65 @@ html.reduce-motion {
 
 /* ---------- İktisat Ortağım ---------- */
 .project-card { width:100%; margin-top:34px; padding:22px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; border:1px solid var(--border); border-radius:22px; background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018)),var(--surface); backdrop-filter:blur(26px) saturate(135%); -webkit-backdrop-filter:blur(26px) saturate(135%); box-shadow:0 24px 70px var(--shadow),0 0 45px var(--accent-soft),inset 0 1px 0 rgba(255,255,255,.05); }
+
+.project-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.project-card::before,
+.project-card::after {
+    position: absolute;
+    z-index: 0;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--profile-glow-hover) 0%, transparent 70%);
+    content: "";
+    pointer-events: none;
+    animation: project-card-glow-pulse 5.8s ease-in-out infinite;
+}
+
+.project-card::before {
+    top: -128px;
+    right: 10%;
+}
+
+.project-card::after {
+    bottom: -152px;
+    left: 12%;
+    width: 300px;
+    height: 260px;
+    background: radial-gradient(circle, var(--profile-glow) 0%, transparent 72%);
+    animation-delay: -2.9s;
+}
+
+.project-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes project-card-glow-pulse {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 0.7;
+        transform: scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card::before,
+    .project-card::after {
+        animation: none;
+        opacity: 0.3;
+        transform: none;
+    }
+}
 .project-card h2 { color:var(--text); font-size:18px; font-weight:600; letter-spacing:-.3px; }
 .project-card p { margin-top:8px; color:var(--text-secondary); font-size:13px; line-height:1.6; }
 .project-copy { min-width:0; }

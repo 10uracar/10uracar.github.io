@@ -6,7 +6,7 @@
     <meta name="description" content="İktisat Ortağım: klasik ve zamana karşı modlarda iktisat sorularını çöz, doğru serinle jokerleri aç.">
     <title>İktisat Ortağım | Onur Acar</title>
     <link rel="icon" type="image/png" href="/assets/favicon.png">
-    <link rel="stylesheet" href="../style.css?v=frosted-glass-themefix-79d8f14">
+    <link rel="stylesheet" href="../style.css?v=iktisat-beta-glow-20261213">
     <style>
         body.ik-page {
             --ik-amber: var(--accent-2);
@@ -409,6 +409,22 @@
         .ik-back svg { width:17px; height:17px; flex:0 0 auto; }
         .ik-back:hover { color:var(--ik-aqua); border-color:var(--accent-1); transform:translateY(-2px); }
         .ik-store-badge { min-height:58px; display:inline-flex; align-items:center; gap:12px; padding:8px 17px 8px 12px; border:1px solid rgba(180,202,211,.34); border-radius:16px; color:inherit; background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025)),var(--ik-card); box-shadow:0 10px 26px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.08); backdrop-filter:blur(14px) saturate(130%); -webkit-backdrop-filter:blur(14px) saturate(130%); }
+        .ik-store-badge {
+            text-decoration: none;
+            transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .ik-hero--stacked .ik-store-badge:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-1);
+            box-shadow: 0 14px 34px var(--shadow), 0 0 26px var(--accent-soft), inset 0 1px 0 var(--content-panel-highlight);
+        }
+
+        .ik-store-badge:focus-visible {
+            outline: 2px solid var(--accent-1);
+            outline-offset: 4px;
+        }
+
         .ik-play-mark { width:34px; height:38px; display:block; flex:0 0 auto; }
         .ik-store-lockup { display:grid; gap:1px; line-height:1; }
         .ik-store-lockup small { font-size:9px; font-weight:700; letter-spacing:.12em; }
@@ -453,6 +469,15 @@
             margin: 0;
         }
 
+        .ik-hero--stacked .ik-beta-label {
+            margin-top: 12px;
+            color: var(--ik-aqua);
+            font-size: clamp(18px, 2.5vw, 24px);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 0.28em;
+        }
+
         .ik-hero--stacked .ik-lead {
             margin-top: 26px;
         }
@@ -474,34 +499,6 @@
             box-shadow: 0 12px 32px var(--shadow), 0 0 24px var(--accent-soft), inset 0 1px 0 var(--content-panel-highlight);
             backdrop-filter: blur(14px) saturate(135%);
             -webkit-backdrop-filter: blur(14px) saturate(135%);
-        }
-
-        .ik-apkpure-mark {
-            width: 36px;
-            height: 36px;
-            display: block;
-            flex: 0 0 auto;
-            background-color: var(--accent-1);
-            -webkit-mask: url("../assets/apkpure-icon.webp") center / contain no-repeat;
-            mask: url("../assets/apkpure-icon.webp") center / contain no-repeat;
-            mask-mode: alpha;
-            filter: drop-shadow(0 0 10px var(--accent-soft));
-        }
-
-        .ik-apkpure-badge .ik-store-lockup strong {
-            color: var(--text);
-            font-size: 20px;
-            letter-spacing: -0.04em;
-        }
-
-        .ik-hero--stacked .ik-secondary-action {
-            margin-top: 17px;
-        }
-
-        .ik-hero--stacked .ik-release-note {
-            max-width: 420px;
-            margin-top: 11px;
-            text-align: center;
         }
 
         @media (max-width: 700px) {
@@ -580,9 +577,10 @@
             </div>
             <div class="ik-hero-copy">
                 <h1 id="ik-title">İktisat <span>Ortağım</span></h1>
+                <p class="ik-beta-label">BETA</p>
                 <p class="ik-lead">İktisadın en eğlenceli hali!</p>
-                <div class="ik-actions ik-store-actions" aria-label="Uygulama mağazaları">
-                    <div class="ik-store-badge" aria-label="Google Play'de yakında">
+                <div class="ik-actions ik-store-actions">
+                    <a class="ik-store-badge" href="https://play.google.com/store/apps/details?id=net.onuracar.kampusortagim" target="_blank" rel="noopener noreferrer" aria-label="Google Play'de İktisat Ortağım sayfasını aç">
                         <svg class="ik-play-mark" viewBox="0 0 48 48" aria-hidden="true">
                             <path fill="#4285F4" d="M7.3 3.8C6.4 4.4 6 5.4 6 6.8v34.4c0 1.4.4 2.4 1.3 3l19.3-20.2L7.3 3.8Z"/>
                             <path fill="#34A853" d="m7.3 3.8 22.5 20.1 8.1-8.4L11.4 2.1C9.8 1.2 8.3 2.1 7.3 3.8Z"/>
@@ -590,18 +588,8 @@
                             <path fill="#FBBC04" d="m29.8 23.9 8.1-8.4 6.2 5.2c1.7 1.4 1.7 4.9 0 6.3l-6.2 5.2-8.1-8.3Z"/>
                         </svg>
                         <span class="ik-store-lockup"><small>İNDİRİN</small><strong>Google Play</strong></span>
-                    </div>
-                    <div class="ik-store-badge ik-apkpure-badge" aria-label="APKPure'de yakında">
-                        <span class="ik-apkpure-mark" aria-hidden="true"></span>
-                        <span class="ik-store-lockup"><small>DOWNLOAD ON THE</small><strong>APKPure</strong></span>
-                    </div>
-                </div>
-                <div class="ik-secondary-action">
-                    <a class="ik-more-link" href="#oyun-modlari">Oyunu tanı
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="m6 13 6 6 6-6"/></svg>
                     </a>
                 </div>
-                <p class="ik-release-note">Mağaza bağlantıları oyun yayımlandığında burada olacak.</p>
             </div>
         </section>
 
