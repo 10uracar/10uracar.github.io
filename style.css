@@ -1621,26 +1621,3 @@ body.color-winter .social-button,
         -webkit-backdrop-filter: blur(12px) saturate(135%);
     }
 }
-
-/* ---------- Yasal bilgiler ---------- */
-.site-legal-footer {
-    width: min(100% - 40px, 620px);
-    margin: 0 auto;
-    padding: 0 0 30px;
-    text-align: center;
-}
-
-.site-legal-footer a {
-    color: var(--text-muted);
-    font-size: 12px;
-    line-height: 1.5;
-    text-decoration: none;
-    transition: color 160ms ease;
-}
-
-.site-legal-footer a:hover,
-.site-legal-footer a:focus-visible {
-    color: var(--text-secondary);
-    text-decoration: underline;
-}
-

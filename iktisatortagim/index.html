@@ -830,7 +830,47 @@
             }
         }
 
-        </style>
+        
+/* ---------- İktisat Ortağım sayfa alt çubuğu ---------- */
+.ik-site-footer {
+    width: 100%;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 28px auto 0;
+    padding: 12px 18px;
+    border: 1px solid var(--ik-card-border);
+    border-radius: 16px;
+    background:
+        linear-gradient(145deg, var(--content-panel-highlight), transparent 72%),
+        var(--content-panel-surface);
+    box-shadow: 0 12px 32px var(--shadow), inset 0 1px 0 var(--content-panel-highlight);
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+}
+
+.ik-site-footer a {
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+.ik-site-footer a:hover,
+.ik-site-footer a:focus-visible {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ik-site-footer a {
+        transition: none;
+    }
+}
+
+
+    </style>
 </head>
 <body class="ik-page">
     <svg class="ik-filter-defs" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden">
@@ -931,7 +971,11 @@
                 </div>
             </div>
         </dialog>
-    </main>
+    
+        <footer class="ik-site-footer">
+            <a href="/iktisat-ortagim-gizlilik/">Gizlilik Politikası</a>
+        </footer>
+</main>
 
     <script>
         const themeButton = document.getElementById("theme-toggle");
