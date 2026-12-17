@@ -1,18 +1,18 @@
 {
-  "isPlaying": true,
+  "isPlaying": false,
+  "track": null,
+  "artist": null,
+  "album": null,
+  "albumImage": null,
+  "spotifyUrl": null,
+  "progressMs": 0,
+  "durationMs": 0,
+  "updatedAt": "2026-12-17T15:40:14Z",
+  "lastPlayed": {
   "track": "Biliyorsun",
   "artist": "Sezen Aksu",
   "album": "Ağlamak Güzeldir",
   "albumImage": "https://i.scdn.co/image/ab67616d0000b2736625b1006cce4caf4a2e672e",
-  "spotifyUrl": "https://open.spotify.com/track/1VRXTlHV05rrcqpqRg4qfP",
-  "progressMs": 73700,
-  "durationMs": 316306,
-  "updatedAt": "2026-12-17T08:56:30Z",
-  "lastPlayed": {
-    "track": "Biliyorsun",
-    "artist": "Sezen Aksu",
-    "album": "Ağlamak Güzeldir",
-    "albumImage": "https://i.scdn.co/image/ab67616d0000b2736625b1006cce4caf4a2e672e",
-    "spotifyUrl": "https://open.spotify.com/track/1VRXTlHV05rrcqpqRg4qfP"
-  }
+  "spotifyUrl": "https://open.spotify.com/track/1VRXTlHV05rrcqpqRg4qfP"
+}
 }
