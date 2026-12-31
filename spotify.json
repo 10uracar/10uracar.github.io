@@ -1,18 +1,18 @@
 {
-  "isPlaying": true,
+  "isPlaying": false,
+  "track": null,
+  "artist": null,
+  "album": null,
+  "albumImage": null,
+  "spotifyUrl": null,
+  "progressMs": 0,
+  "durationMs": 0,
+  "updatedAt": "2026-12-31T09:05:36Z",
+  "lastPlayed": {
   "track": "Yalnız Kuş",
   "artist": "Göksel",
   "album": "Bende Bi' Aşk Var",
   "albumImage": "https://i.scdn.co/image/ab67616d0000b273eb4534ca1227f529d3895fd1",
-  "spotifyUrl": "https://open.spotify.com/track/5LcMWqKzFGbotbg0QkbrWK",
-  "progressMs": 229782,
-  "durationMs": 241162,
-  "updatedAt": "2026-12-31T01:56:59Z",
-  "lastPlayed": {
-    "track": "Yalnız Kuş",
-    "artist": "Göksel",
-    "album": "Bende Bi' Aşk Var",
-    "albumImage": "https://i.scdn.co/image/ab67616d0000b273eb4534ca1227f529d3895fd1",
-    "spotifyUrl": "https://open.spotify.com/track/5LcMWqKzFGbotbg0QkbrWK"
-  }
+  "spotifyUrl": "https://open.spotify.com/track/5LcMWqKzFGbotbg0QkbrWK"
+}
 }
